@@ -74,7 +74,7 @@ public sealed class FarmWorksPdfDocument : IDocument
                         table.Cell().Element(RowCell).Text(item.Area ?? string.Empty);
                         table.Cell().Element(RowCell).Text(item.Hours.ToString("0.##"));
                         table.Cell().Element(RowCell).Text(item.Milage.ToString("0.##"));
-                        table.Cell().Element(RowCell).Text(item.Note ?? string.Empty);
+                        table.Cell().Element(RowCell).Text(string.IsNullOrWhiteSpace(item.Note) ? item.Todo.ToString() : item.Note);
                     }
 
                     static IContainer RowCell(IContainer container) => container

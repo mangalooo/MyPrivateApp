@@ -356,8 +356,6 @@
                             </ColumnOptions>
                         </PropertyColumn>
 
-                        <PropertyColumn Title="Fastighetsbeteckning" Property="@(c => c.PropertyDesignation)" Sortable="true" />
-
                         <PropertyColumn Title="Område" Property="@(c => c.Area)" Sortable="true">
                             <ColumnOptions>
                                 <div class="search-box">
@@ -367,6 +365,7 @@
                         </PropertyColumn>
 
                         <PropertyColumn Title="Timmar" Property="@(c => c.Hours)" Sortable="true" />
+                        <PropertyColumn Title="Gjort" Property="@(c => c.Todo)" Sortable="true" />
                         <PropertyColumn Title="Beskrivning" Property="@(c => c.Note)" Sortable="true" />
 
                         <TemplateColumn Title="Info">
