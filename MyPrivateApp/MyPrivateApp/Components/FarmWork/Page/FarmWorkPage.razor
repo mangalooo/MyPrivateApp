@@ -365,7 +365,7 @@
                         </PropertyColumn>
 
                         <PropertyColumn Title="Timmar" Property="@(c => c.Hours)" Sortable="true" />
-                        <PropertyColumn Title="Gjort" Property="@(c => c.Todo)" Sortable="true" />
+                        <PropertyColumn Title="Gjort" Property="@(c => c.Todo == FarmWorkTodo.Välj ? (FarmWorkTodo?)null : c.Todo)" Sortable="true" />
                         <PropertyColumn Title="Beskrivning" Property="@(c => c.Note)" Sortable="true" />
 
                         <TemplateColumn Title="Info">
