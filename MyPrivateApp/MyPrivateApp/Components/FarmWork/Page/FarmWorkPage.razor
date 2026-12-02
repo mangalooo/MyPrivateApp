@@ -957,7 +957,9 @@
         await using ApplicationDbContext db = await IDbContextFactory.CreateDbContextAsync();
 
         planningOptions = await db.FarmWorksPlanning
-            .OrderBy(x => x.Place)
+            .OrderBy(x => x.Prioritize == FarmWorkPrioritize.Välj ? 1 : 0)
+            .ThenBy(x => x.Prioritize)
+            .ThenBy(x => x.Place)
             .ThenBy(x => x.Area)
             .ToListAsync();
     }
