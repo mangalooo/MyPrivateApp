@@ -697,7 +697,8 @@ catch (Exception ex)
     {
         try
         {
-            await using ApplicationDbContext db = await IDbContextFactory.CreateDbContextAsync() ?? throw new Exception("ConvertListToQueryableAsync: db == null!");
+            await using ApplicationDbContext db = await IDbContextFactory.CreateDbContextAsync() ?? 
+                throw new Exception("ConvertListToQueryableAsync: db == null!");
 
             List<Contacts> items = await db.Contacts.OrderBy(c => c.ContactsId).ToListAsync();
 
@@ -708,8 +709,8 @@ catch (Exception ex)
                 return;
             }
 
-            queryable = items
-                .Select(model => BackEndClass.ChangeFromModelToViewModel(model))
+            queryable = OrderContactsByNextBirthday(items
+                .Select(model => BackEndClass.ChangeFromModelToViewModel(model)))
                 .AsQueryable();
 
             pagination.TotalItemCountChanged += (sender, EventArgs) => StateHasChanged();
@@ -860,13 +861,18 @@ catch (Exception ex)
     private int GetDaysToNextBirthday(DateTime birthDate)
     {
         DateTime today = DateTime.Today;
-        DateTime nextBirthday = new DateTime(today.Year, birthDate.Month, birthDate.Day);
+        DateTime nextBirthday = birthDate.Date.AddYears(today.Year - birthDate.Year);
 
         if (nextBirthday < today)
             nextBirthday = nextBirthday.AddYears(1);
 
         return (nextBirthday - today).Days;
     }
+
+    private IEnumerable<ContactsViewModels> OrderContactsByNextBirthday(IEnumerable<ContactsViewModels> contacts) =>
+        contacts
+            .OrderBy(contact => contact.Birthday == DateTime.MinValue)
+            .ThenBy(contact => GetDaysToNextBirthday(contact.Birthday));
 
     private static DateTime ParseDate(string date)
     {
@@ -891,7 +897,7 @@ catch (Exception ex)
             .Select(model => BackEndClass.ChangeFromModelToViewModel(model))
             .ToList();
 
-        queryable = contactList.AsQueryable();
+        queryable = OrderContactsByNextBirthday(contactList).AsQueryable();
         return Task.CompletedTask;
     }
 

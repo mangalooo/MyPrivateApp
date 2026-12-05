@@ -98,8 +98,8 @@ namespace MyPrivateApp.Components.FarmWork.Classes
 
                 foreach (FarmWorks farmWork in planning.FarmWorks)
                 {
-                    farmWork.FarmWorksPlanningsId = null;
-                    farmWork.FarmWorksPlanningCompletedId = modelCompleted.FarmWorksPlanningCompletedId;
+                    farmWork.FarmWorksPlanning = null;
+                    farmWork.FarmWorksPlanningCompleted = modelCompleted;
                 }
 
                 db.FarmWorksPlanning.Remove(planning);

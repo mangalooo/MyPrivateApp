@@ -55,5 +55,7 @@ namespace MyPrivateApp.Components.ViewModels.FarmWork
 
         [Display(Name = "Skogsplanering")]
         public int? FarmWorksPlanningsId { get; set; }
+
+        public int? FarmWorksPlanningCompletedId { get; set; }
     }
 }

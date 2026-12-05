@@ -106,7 +106,8 @@ namespace MyPrivateApp.Components.FarmWork.Classes
                 Todo = model.Todo,
                 Tools = model.Tools,
                 Accessories = model.Accessories,
-                FarmWorksPlanningsId = model.FarmWorksPlanningsId
+                FarmWorksPlanningsId = model.FarmWorksPlanningsId,
+                FarmWorksPlanningCompletedId = model.FarmWorksPlanningCompletedId
             };
 
             return vm;

@@ -137,19 +137,30 @@
                                         @if (pageViewModel != null)
                                         {
                                             <div class="form-floating">
-                                                <InputSelect @bind-Value="pageViewModel.FarmWorksPlanningsId"
-                                                             id="inputPlanning"
-                                                             class="form-control"
-                                                             disabled="@DisabledForm"
-                                                             aria-label="Planering">
-                                                    <option value="">Ingen planering</option>
-                                                    @foreach (var planning in planningOptions)
-                                                    {
-                                                        <option value="@planning.FarmWorksPlanningsId">
-                                                            @planning.Place - @planning.Area
-                                                        </option>
-                                                    }
-                                                </InputSelect>
+                                                @if (pageViewModel.FarmWorksPlanningCompletedId is > 0)
+                                                {
+                                                    <input value="@GetCompletedPlanningDisplay(pageViewModel.FarmWorksPlanningCompletedId)"
+                                                           id="inputPlanning"
+                                                           class="form-control"
+                                                           disabled
+                                                           aria-label="Planering" />
+                                                }
+                                                else
+                                                {
+                                                    <InputSelect @bind-Value="pageViewModel.FarmWorksPlanningsId"
+                                                                 id="inputPlanning"
+                                                                 class="form-control"
+                                                                 disabled="@DisabledForm"
+                                                                 aria-label="Planering">
+                                                        <option value="">Ingen planering</option>
+                                                        @foreach (var planning in planningOptions)
+                                                        {
+                                                            <option value="@planning.FarmWorksPlanningsId">
+                                                                @planning.Place - @planning.Area
+                                                            </option>
+                                                        }
+                                                    </InputSelect>
+                                                }
                                                 <label for="inputPlanning">Skogsplanering</label>
                                             </div>
                                         }
@@ -388,7 +399,7 @@
                                             <h5 class="modal-title"> Vill du ta bort gårdsarbetet? </h5>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-outline-danger" @onclick="@(() => Delete())"> Ta bort gårdsarbetet </button>
+                                            <button type="button" class="btn btn-outline-danger" @onclick="@(() => Delete())"> Ta bort tidsrapportering </button>
                                             <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" @onclick="() => CloseWindow()"> Ångra </button>
                                         </div>
                                     </div>
@@ -411,7 +422,7 @@
 
                         <button class="btn btn-outline-danger btn-sm" @onclick="@(() => OpenDeleteWindowSalary(pageViewModel))"> Ta bort nästa lön </button>
 
-                        <div class="modal @ModalClass" tabindex="-1" role="dialog" style="display:@ModalDisplay">
+                        <div class="modal @ModalClassSalary" tabindex="-1" role="dialog" style="display:@ModalDisplaySalary">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -486,7 +497,7 @@
                                             <h5 class="modal-title"> Vill du ta bort gårdsarbetet? </h5>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-outline-danger" @onclick="@(() => Delete())"> Ta bort gårdsarbetet </button>
+                                            <button type="button" class="btn btn-outline-danger" @onclick="@(() => Delete())"> Ta bort tidsrapportering </button>
                                             <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" @onclick="() => CloseWindow()"> Ångra </button>
                                         </div>
                                     </div>
@@ -507,7 +518,7 @@
 
                         <button class="btn btn-outline-danger btn-sm" @onclick="@(() => OpenDeleteWindowSalary(pageViewModel))"> Ta bort nästa lön </button>
 
-                        <div class="modal @ModalClass" tabindex="-1" role="dialog" style="display:@ModalDisplay">
+                        <div class="modal @ModalClassSalary" tabindex="-1" role="dialog" style="display:@ModalDisplaySalary">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -951,6 +962,7 @@
     }
 
     private List<FarmWorksPlanning> planningOptions = new();
+    private List<FarmWorksPlanningCompleted> completedPlanningOptions = new();
 
     private async Task LoadPlanningOptionsAsync()
     {
@@ -962,6 +974,20 @@
             .ThenBy(x => x.Place)
             .ThenBy(x => x.Area)
             .ToListAsync();
+
+        completedPlanningOptions = await db.FarmWorksPlanningCompleted
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
+    private string GetCompletedPlanningDisplay(int? completedPlanningId)
+    {
+        FarmWorksPlanningCompleted? planning = completedPlanningOptions
+            .FirstOrDefault(x => x.FarmWorksPlanningCompletedId == completedPlanningId);
+
+        return planning == null
+            ? $"Färdigställt område (ID: {completedPlanningId})"
+            : $"{planning.Place} - {planning.Area}";
     }
 
     protected override async Task OnParametersSetAsync()
