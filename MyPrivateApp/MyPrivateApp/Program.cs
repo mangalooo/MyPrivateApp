@@ -240,7 +240,7 @@ app.Use(async (context, next) =>
         db.LastEmailSent.Add(new LastEmailSent { Time = DateTime.UtcNow });
     else
     {
-        if ((DateTime.UtcNow - lastEmailSentBirthday.Time).Hours >= 5)
+        if ((DateTime.UtcNow - lastEmailSentBirthday.Time).TotalHours >= 5)
         {
             // Sends automatic email if a contact has birthday
             IContactClass contactClass = context.RequestServices.GetRequiredService<IContactClass>();
@@ -256,7 +256,7 @@ app.Use(async (context, next) =>
         db.LastEmailSent.Add(new LastEmailSent { Time = DateTime.UtcNow });
     else
     {
-        if ((DateTime.UtcNow - lastEmailSentFrozenFood.Time).Hours >= 6)
+        if ((DateTime.UtcNow - lastEmailSentFrozenFood.Time).TotalHours >= 6)
         {
             // Fix for CS4014: Await the call to GetOutgoingFrosenFood to ensure proper execution order.
             IFrozenFoodClass frozenFoodClass = context.RequestServices.GetRequiredService<IFrozenFoodClass>();
